@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монетарная политика: полный обзор</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin: 30px 0 15px 0;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        h3 {
+            color: #16a085;
+            margin: 20px 0 10px 0;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .formula-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .formula {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .param-table th, .param-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .param-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .param-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .graph-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            margin: 25px 0;
+            border: 1px solid #ddd;
+            background-color: #fcfcfc;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .graph-title {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .axis {
+            position: absolute;
+            background-color: #333;
+        }
+        
+        .axis-label {
+            position: absolute;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .line {
+            position: absolute;
+            background-color: transparent;
+            border: none;
+        }
+        
+        .curve {
+            position: absolute;
+            border: 2px solid;
+            border-radius: 50%;
+            width: 5px;
+            height: 5px;
+        }
+        
+        .legend {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(255,255,255,0.9);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            margin-right: 8px;
+        }
+        
+        .important {
+            background-color: #fffde7;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .example-box {
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .nav-item {
+            margin: 5px 10px;
+            padding: 8px 15px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .nav-item:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Монетарная политика: полный обзор для олимпиад по экономике</h1>
+        
+        <div class="nav">
+            <div class="nav-item" onclick="scrollToSection('section1')">Цели и сущность</div>
+            <div class="nav-item" onclick="scrollToSection('section2')">Инструменты ЦБ</div>
+            <div class="nav-item" onclick="scrollToSection('section3')">Трансмиссионный механизм</div>
+            <div class="nav-item" onclick="scrollToSection('section4')">Формулы и модели</div>
+            <div class="nav-item" onclick="scrollToSection('section5')">Графический анализ</div>
+            <div class="nav-item" onclick="scrollToSection('section6')">Ловушки и ограничения</div>
+        </div>
+        
+        <div class="section" id="section1">
+            <h2>1. Сущность и цели монетарной политики</h2>
+            
+            <p><strong>Монетарная (денежно-кредитная) политика</strong> — это совокупность мер, предпринимаемых центральным банком (ЦБ) для регулирования денежной массы, процентных ставок и условий кредитования с целью достижения макроэкономической стабильности.</p>
+            
+            <div class="important">
+                <h3>Ключевая особенность:</h3>
+                <p>Монетарная политика влияет на экономику <strong>косвенно</strong>, через изменение финансовых условий, в отличие от фискальной политики, которая действует напрямую через государственные расходы и налоги.</p>
+            </div>
+            
+            <h3>Иерархия целей монетарной политики:</h3>
+            <ol>
+                <li><strong>Первичная цель (современный стандарт):</strong> <em>Ценовая стабильность</em> — поддержание низкой и предсказуемой инфляции</li>
+                <li><strong>Вторичные цели:</strong>
+                    <ul>
+                        <li>Сглаживание экономических циклов (стабилизация выпуска)</li>
+                        <li>Поддержание высокого уровня занятости</li>
+                        <li>Обеспечение стабильности финансовой системы</li>
+                        <li>Содействие экономическому росту в долгосрочном периоде</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <div class="example-box">
+                <h3>Историческая эволюция:</h3>
+                <p><strong>1970-е:</strong> ЦБ фокусировались на контроле денежных агрегатов (монетаризм Фридмана)</p>
+                <p><strong>1990-е — настоящее время:</strong> Переход к <strong>таргетированию инфляции</strong> (inflation targeting) как основному режиму (более 40 стран, включая РФ с 2014 г.)</p>
+                <p><strong>После 2008 г.:</strong> Появление нетрадиционных инструментов (QE, forward guidance, отрицательные ставки)</p>
+            </div>
+        </div>
+        
+        <div class="section" id="section2">
+            <h2>2. Инструменты центрального банка</h2>
+            
+            <h3>А. Основные (традиционные) инструменты:</h3>
+            
+            <div class="formula-box">
+                <h4>1. Ключевая (учетная) ставка</h4>
+                <p>Процентная ставка, по которой ЦБ предоставляет кредиты коммерческим банкам. Является <strong>сигнальным инструментом</strong> для всей финансовой системы.</p>
+                
+                <div class="formula">
+                    i<sub>CB</sub> → i<sub>market</sub> → I, C, AD
+                </div>
+                
+                <p>где:</p>
+                <ul>
+                    <li><strong>i<sub>CB</sub></strong> — ключевая ставка ЦБ</li>
+                    <li><strong>i<sub>market</sub></strong> — рыночные процентные ставки</li>
+                    <li><strong>I</strong> — инвестиции фирм</li>
+                    <li><strong>C</strong> — потребление домохозяйств</li>
+                    <li><strong>AD</strong> — совокупный спрос</li>
+                </ul>
+            </div>
+            
+            <div class="formula-box">
+                <h4>2. Операции на открытом рынке (ООР)</h4>
+                <p>Покупка/продажа государственных ценных бумаг для регулирования денежной базы.</p>
+                
+                <div class="formula">
+                    M = B × m
+                </div>
+                
+                <table class="param-table">
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Обозначение</th>
+                        <th>Пояснение</th>
+                        <th>Как влияет</th>
+                    </tr>
+                    <tr>
+                        <td>Денежная масса</td>
+                        <td>M</td>
+                        <td>Общее количество денег в экономике (M2)</td>
+                        <td>Чем больше M, тем ниже ставки (при прочих равных)</td>
+                    </tr>
+                    <tr>
+                        <td>Денежная база</td>
+                        <td>B</td>
+                        <td>Наличность + резервы коммерческих банков в ЦБ</td>
+                        <td>Контролируется ЦБ через ООР</td>
+                    </tr>
+                    <tr>
+                        <td>Денежный мультипликатор</td>
+                        <td>m</td>
+                        <td>Коэффициент "размножения" денег банковской системой</td>
+                        <td>m = 1 / rr (в простейшей модели)</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="formula-box">
+                <h4>3. Норматив обязательных резервов (НОР)</h4>
+                <p>Доля обязательств коммерческого банка, которая должна храниться в ЦБ.</p>
+                
+                <div class="formula">
+                    m = 1 / rr
+                </div>
+                
+                <p>где:</p>
+                <ul>
+                    <li><strong>m</strong> — денежный мультипликатор</li>
+                    <li><strong>rr</strong> — норма обязательных резервов (в долях)</li>
+                </ul>
+                <p><em>Пример:</em> При rr = 0.1 (10%) мультипликатор m = 1/0.1 = 10. Увеличение денежной базы на 1 млрд приведет к росту M на 10 млрд.</p>
+            </div>
+            
+            <h3>Б. Нетрадиционные инструменты (пост-2008):</h3>
+            <ul>
+                <li><strong>Количественное смягчение (QE):</strong> Масштабная покупка активов (гособлигаций, ипотечных облигаций) для снижения долгосрочных ставок</li>
+                <li><strong>Forward guidance:</strong> Управление ожиданиями через публичные заявления о будущей политике</li>
+                <li><strong>Отрицательные процентные ставки:</strong> ЦБ берет плату с банков за хранение избыточных резервов</li>
+                <li><strong>Целевое рефинансирование:</strong> Предоставление кредитов банкам на определенные цели (например, кредитование МСП)</li>
+            </ul>
+        </div>
+        
+        <div class="section" id="section3">
+            <h2>3. Трансмиссионный механизм: как политика ЦБ влияет на экономику</h2>
+            
+            <div class="graph-container">
+                <div class="graph-title">Трансмиссионный механизм монетарной политики</div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #3498db;"></div>
+                        <span>Стимулирующая политика</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #e74c3c;"></div>
+                        <span>Сдерживающая политика</span>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Основные каналы влияния:</h3>
+            
+            <div class="formula-box">
+                <h4>А. Процентный канал (главный)</h4>
+                <div class="formula">
+                    i<sub>CB</sub>↓ → i<sub>рын</sub>↓ → I↑, C<sub>dur</sub>↑ → AD↑ → Y↑, P↑
+                </div>
+                <p>где:</p>
+                <ul>
+                    <li><strong>C<sub>dur</sub></strong> — расходы на товары длительного пользования (авто, жилье)</li>
+                    <li><strong>Y</strong> — реальный ВВП</li>
+                    <li><strong>P</strong> — уровень цен</li>
+                </ul>
+            </div>
+            
+            <div class="formula-box">
+                <h4>Б. Валютный (курсовой) канал</h4>
+                <div class="formula">
+                    i↓ → капитал уходит → валюта↓ → экспорт↑, импорт↓ → NX↑ → AD↑
+                </div>
+                <p>где:</p>
+                <ul>
+                    <li><strong>NX</strong> — чистый экспорт (экспорт минус импорт)</li>
+                    <li>Валюта↓ означает <strong>ослабление национальной валюты</strong></li>
+                </ul>
+                <p><strong>Важно:</strong> Этот канал работает только при <em>плавающем валютном курсе</em>. При фиксированном курсе ЦБ теряет независимость монетарной политики (невозможная троица).</p>
+            </div>
+            
+            <div class="formula-box">
+                <h4>В. Канал богатства (эффект Пигу)</h4>
+                <div class="formula">
+                    i↓ → цены активов↑ (акции, облигации, недвижимость) → богатство↑ → C↑ → AD↑
+                </div>
+                <p><em>Пример:</em> При снижении ставок цена облигаций растет, владельцы чувствуют себя богаче и больше тратят.</p>
+            </div>
+            
+            <div class="formula-box">
+                <h4>Г. Канал банковского кредитования</h4>
+                <div class="formula">
+                    i<sub>CB</sub>↓ → банковские резервы↑ → кредиты↑ → I↑, C↑ → AD↑
+                </div>
+                <p><strong>Особенность:</strong> Может быть "закупорен" во время кризиса, когда банки не хотят кредитовать даже при избытке резервов.</p>
+            </div>
+            
+            <div class="formula-box">
+                <h4>Д. Канал ожиданий (психологический)</h4>
+                <div class="formula">
+                    Заявления ЦБ → π<sup>e</sup>↓ → реальная ставка↑ → потребление/инвестиции↓
+                </div>
+                <p>где:</p>
+                <ul>
+                    <li><strong>π<sup>e</sup></strong> — ожидаемая инфляция</li>
+                    <li>Реальная ставка = Номинальная ставка - Ожидаемая инфляция (уравнение Фишера)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section" id="section4">
+            <h2>4. Ключевые формулы и модели</h2>
+            
+            <h3>А. Уравнение Фишера (фундаментальное)</h3>
+            <div class="formula">
+                i = r + π<sup>e</sup>
+            </div>
+            <table class="param-table">
+                <tr>
+                    <th>Параметр</th>
+                    <th>Обозначение</th>
+                    <th>Пояснение</th>
+                    <th>Экономический смысл</th>
+                </tr>
+                <tr>
+                    <td>Номинальная процентная ставка</td>
+                    <td>i</td>
+                    <td>Ставка, которую мы видим в банках (не скорректированная на инфляцию)</td>
+                    <td>Контролируется ЦБ в краткосрочном периоде</td>
+                </tr>
+                <tr>
+                    <td>Реальная процентная ставка</td>
+                    <td>r</td>
+                    <td>Ставка, скорректированная на инфляцию: r = i - π</td>
+                    <td>Определяет реальные решения об инвестициях и сбережениях</td>
+                </tr>
+                <tr>
+                    <td>Ожидаемая инфляция</td>
+                    <td>π<sup>e</sup></td>
+                    <td>Инфляция, которую ожидают экономические агенты</td>
+                    <td>Формирует инфляционные ожидания, которые ЦБ пытается "якорить"</td>
+                </tr>
+            </table>
+            
+            <div class="important">
+                <h4>Практическое значение:</h4>
+                <p>Если ЦБ снижает i, но при этом π<sup>e</sup> растет еще быстрее, то <strong>реальная ставка r может вырасти</strong>, что приведет к сжатию экономики вместо стимулирования.</p>
+                <p>Это называется <strong>эффект Фишера</strong> и объясняет, почему в странах с высокой инфляцией номинальные ставки такие высокие.</p>
+            </div>
+            
+            <h3>Б. Правило Тейлора (для анализа решений ЦБ)</h3>
+            <div class="formula">
+                i<sub>t</sub> = r* + π<sub>t</sub> + α(π<sub>t</sub> - π*) + β(y<sub>t</sub> - y*)
+            </div>
+            <table class="param-table">
+                <tr>
+                    <th>Параметр</th>
+                    <th>Обозначение</th>
+                    <th>Пояснение</th>
+                    <th>Типичное значение</th>
+                </tr>
+                <tr>
+                    <td>Целевая ставка ЦБ</td>
+                    <td>i<sub>t</sub></td>
+                    <td>Какую ставку должен установить ЦБ в период t</td>
+                    <td>Расчетная величина</td>
+                </tr>
+                <tr>
+                    <td>Равновесная реальная ставка</td>
+                    <td>r*</td>
+                    <td>Реальная ставка при полной занятости и стабильных ценах</td>
+                    <td>~2% (в развитых странах)</td>
+                </tr>
+                <tr>
+                    <td>Текущая инфляция</td>
+                    <td>π<sub>t</sub></td>
+                    <td>Фактическая инфляция в периоде t</td>
+                    <td>Измеряется (например, 6.5%)</td>
+                </tr>
+                <tr>
+                    <td>Целевая инфляция</td>
+                    <td>π*</td>
+                    <td>Инфляция, которую ЦБ считает оптимальной</td>
+                    <td>Обычно 2%</td>
+                </tr>
+                <tr>
+                    <td>Разрыв выпуска</td>
+                    <td>y<sub>t</sub> - y*</td>
+                    <td>Отклонение фактического ВВП от потенциального (в %)</td>
+                    <td>Положительный при перегреве, отрицательный при спаде</td>
+                </tr>
+                <tr>
+                    <td>Коэффициент реакции на инфляцию</td>
+                    <td>α</td>
+                    <td>Насколько агрессивно ЦБ реагирует на отклонение инфляции от цели</td>
+                    <td>Обычно α > 1 (принцип Тейлора)</td>
+                </tr>
+                <tr>
+                    <td>Коэффициент реакции на выпуск</td>
+                    <td>β</td>
+                    <td>Насколько ЦБ реагирует на колебания выпуска</td>
+                    <td>Обычно 0.5</td>
+                </tr>
+            </table>
+            
+            <div class="example-box">
+                <h4>Пример расчета по правилу Тейлора:</h4>
+                <p>Допустим: r* = 2%, π* = 4%, π<sub>t</sub> = 7%, (y<sub>t</sub> - y*) = -3% (рецессия), α = 0.5, β = 0.5</p>
+                <div class="formula">
+                    i = 2 + 7 + 0.5×(7-4) + 0.5×(-3) = 9 + 1.5 - 1.5 = 9%
+                </div>
+                <p>Таким образом, согласно правилу Тейлора, ЦБ должен установить ставку на уровне 9%.</p>
+            </div>
+            
+            <h3>В. Спрос на деньги</h3>
+            <div class="formula">
+                M<sup>d</sup>/P = L(Y, i) = kY - hi
+            </div>
+            <p>где:</p>
+            <ul>
+                <li><strong>M<sup>d</sup>/P</strong> — спрос на реальные денежные остатки (покупательная способность денег)</li>
+                <li><strong>Y</strong> — реальный доход (ВВП)</li>
+                <li><strong>i</strong> — номинальная процентная ставка</li>
+                <li><strong>k</strong> — чувствительность спроса на деньги к доходу (>0)</li>
+                <li><strong>h</strong> — чувствительность спроса на деньги к ставке (>0)</li>
+            </ul>
+            
+            <div class="important">
+                <h4>Экономическая интерпретация:</h4>
+                <p>Спрос на деньги имеет две составляющие:</p>
+                <ol>
+                    <li><strong>Трансакционный спрос</strong> (kY): Чем выше доход, тем больше денег нужно для сделок</li>
+                    <li><strong>Спекулятивный спрос</strong> (-hi): Чем выше ставка, тем дороже opportunity cost хранения денег (вместо них можно купить облигации)</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="section" id="section5">
+            <h2>5. Графический анализ: ключевые модели</h2>
+            
+            <h3>А. Денежный рынок: определение процентной ставки</h3>
+            <div class="graph-container" id="money-market-graph">
+                <div class="graph-title">Денежный рынок: определение процентной ставки</div>
+                <div class="axis" style="width: 1px; height: 200px; left: 50px; top: 50px;"></div>
+                <div class="axis" style="width: 400px; height: 1px; left: 50px; top: 250px;"></div>
+                <div class="axis-label" style="left: 25px; top: 150px; transform: rotate(-90deg);">i (%)</div>
+                <div class="axis-label" style="left: 250px; top: 270px;">M/P (реальные денежные остатки)</div>
+                
+                <!-- Кривая спроса на деньги -->
+                <div style="position: absolute; left: 50px; top: 50px; width: 300px; height: 200px; border-left: 2px solid #3498db; border-bottom: 2px solid #3498db;"></div>
+                
+                <!-- Кривая предложения денег (вертикальная) -->
+                <div style="position: absolute; left: 200px; top: 50px; width: 1px; height: 200px; border-left: 2px dashed #e74c3c;"></div>
+                
+                <!-- Точка равновесия -->
+                <div style="position: absolute; left: 195px; top: 145px; width: 10px; height: 10px; background-color: #2c3e50; border-radius: 50%;"></div>
+                
+                <!-- Подписи -->
+                <div style="position: absolute; left: 100px; top: 30px; color: #3498db; font-weight: bold;">M<sup>d</sup> = L(Y,i)</div>
+                <div style="position: absolute; left: 210px; top: 30px; color: #e74c3c; font-weight: bold;">M<sup>s</sup>/P</div>
+                <div style="position: absolute; left: 190px; top: 260px;">M<sub>0</sub>/P</div>
+                <div style="position: absolute; left: 30px; top: 150px;">i<sub>0</sub></div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #3498db;"></div>
+                        <span>Спрос на деньги</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #e74c3c; border: 1px dashed #e74c3c;"></div>
+                        <span>Предложение денег</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p><strong>Анализ графика:</strong></p>
+            <ul>
+                <li>Кривая спроса на деньги <strong>M<sup>d</sup></strong> имеет отрицательный наклон: чем выше i, тем меньше спрос на деньги (деньги переводятся в облигации).</li>
+                <li>Кривая предложения денег <strong>M<sup>s</sup>/P</strong> вертикальна, так как ЦБ контролирует номинальное предложение M, а P считается фиксированным в краткосрочном периоде.</li>
+                <li>Равновесие определяет процентную ставку i<sub>0</sub>.</li>
+                <li>Если ЦБ увеличивает M (сдвигает M<sup>s</sup> вправо), при прочих равных i снижается.</li>
+            </ul>
+            
+            <h3>Б. Модель IS-LM: взаимодействие товарного и денежного рынков</h3>
+            <div class="graph-container" id="is-lm-graph">
+                <div class="graph-title">Модель IS-LM: монетарная экспансия</div>
+                <div class="axis" style="width: 1px; height: 200px; left: 50px; top: 50px;"></div>
+                <div class="axis" style="width: 400px; height: 1px; left: 50px; top: 250px;"></div>
+                <div class="axis-label" style="left: 25px; top: 150px; transform: rotate(-90deg);">i (%)</div>
+                <div class="axis-label" style="left: 250px; top: 270px;">Y (ВВП)</div>
+                
+                <!-- Кривая IS -->
+                <div style="position: absolute; left: 50px; top: 50px; width: 250px; height: 150px; border-right: 2px solid #3498db; border-bottom: 2px solid #3498db; border-radius: 0 0 0 100px;"></div>
+                
+                <!-- Кривая LM (начальная) -->
+                <div style="position: absolute; left: 100px; top: 50px; width: 150px; height: 150px; border-left: 2px solid #e74c3c; border-bottom: 2px solid #e74c3c; border-radius: 0 0 100px 0;"></div>
+                
+                <!-- Кривая LM (после монетарной экспансии) -->
+                <div style="position: absolute; left: 150px; top: 50px; width: 150px; height: 150px; border-left: 2px dashed #e74c3c; border-bottom: 2px dashed #e74c3c; border-radius: 0 0 100px 0;"></div>
+                
+                <!-- Точки равновесия -->
+                <div style="position: absolute; left: 145px; top: 145px; width: 10px; height: 10px; background-color: #2c3e50; border-radius: 50%;"></div>
+                <div style="position: absolute; left: 195px; top: 120px; width: 10px; height: 10px; background-color: #2c3e50; border-radius: 50%;"></div>
+                
+                <!-- Стрелка сдвига LM -->
+                <div style="position: absolute; left: 170px; top: 170px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 15px solid #f39c12; transform: rotate(-30deg);"></div>
+                
+                <!-- Подписи -->
+                <div style="position: absolute; left: 300px; top: 100px; color: #3498db; font-weight: bold;">IS</div>
+                <div style="position: absolute; left: 80px; top: 100px; color: #e74c3c; font-weight: bold;">LM<sub>0</sub></div>
+                <div style="position: absolute; left: 130px; top: 70px; color: #e74c3c; font-weight: bold;">LM<sub>1</sub></div>
+                <div style="position: absolute; left: 140px; top: 160px;">E<sub>0</sub></div>
+                <div style="position: absolute; left: 190px; top: 135px;">E<sub>1</sub></div>
+                <div style="position: absolute; left: 140px; top: 260px;">Y<sub>0</sub></div>
+                <div style="position: absolute; left: 190px; top: 260px;">Y<sub>1</sub></div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #3498db;"></div>
+                        <span>Кривая IS (товарный рынок)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #e74c3c;"></div>
+                        <span>Кривая LM (денежный рынок)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p><strong>Анализ графика:</strong></p>
+            <ul>
+                <li><strong>Кривая IS</strong> (Investment-Saving): показывает равновесие на товарном рынке. Отрицательный наклон: при снижении i растут I и Y.</li>
+                <li><strong>Кривая LM</strong> (Liquidity-Money): показывает равновесие на денежном рынке. Положительный наклон: при росте Y растет спрос на деньги, что при фиксированном M ведет к росту i.</li>
+                <li><strong>Монетарная экспансия</strong> (увеличение M) сдвигает LM вправо (LM<sub>0</sub> → LM<sub>1</sub>).</li>
+                <li>Результат: i↓, Y↑ (движение из E<sub>0</sub> в E<sub>1</sub>).</li>
+            </ul>
+            
+            <h3>В. Модель AD-AS: долгосрочные последствия</h3>
+            <div class="graph-container" id="ad-as-graph">
+                <div class="graph-title">Модель AD-AS: краткосрочный и долгосрочный эффекты монетарной экспансии</div>
+                <div class="axis" style="width: 1px; height: 200px; left: 50px; top: 50px;"></div>
+                <div class="axis" style="width: 400px; height: 1px; left: 50px; top: 250px;"></div>
+                <div class="axis-label" style="left: 25px; top: 150px; transform: rotate(-90deg);">P (уровень цен)</div>
+                <div class="axis-label" style="left: 250px; top: 270px;">Y (ВВП)</div>
+                
+                <!-- Кривая AD (начальная) -->
+                <div style="position: absolute; left: 100px; top: 50px; width: 200px; height: 150px; border-right: 2px solid #3498db; border-bottom: 2px solid #3498db; border-radius: 0 0 100px 0;"></div>
+                
+                <!-- Кривая AD (после экспансии) -->
+                <div style="position: absolute; left: 150px; top: 50px; width: 200px; height: 150px; border-right: 2px dashed #3498db; border-bottom: 2px dashed #3498db; border-radius: 0 0 100px 0;"></div>
+                
+                <!-- Кривая SRAS (краткосрочное предложение) -->
+                <div style="position: absolute; left: 50px; top: 100px; width: 300px; height: 100px; border-top: 2px solid #2ecc71; border-right: 2px solid #2ecc71; border-radius: 0 100px 0 0;"></div>
+                
+                <!-- Кривая LRAS (долгосрочное предложение) -->
+                <div style="position: absolute; left: 200px; top: 50px; width: 1px; height: 200px; border-left: 2px solid #9b59b6;"></div>
+                
+                <!-- Кривая SRAS после корректировки ожиданий -->
+                <div style="position: absolute; left: 50px; top: 70px; width: 300px; height: 120px; border-top: 2px dashed #2ecc71; border-right: 2px dashed #2ecc71; border-radius: 0 100px 0 0;"></div>
+                
+                <!-- Точки равновесия -->
+                <div style="position: absolute; left: 195px; top: 195px; width: 10px; height: 10px; background-color: #2c3e50; border-radius: 50%;"></div>
+                <div style="position: absolute; left: 220px; top: 170px; width: 10px; height: 10px; background-color: #2c3e50; border-radius: 50%;"></div>
+                <div style="position: absolute; left: 195px; top: 145px; width: 10px; height: 10px; background-color: #2c3e50; border-radius: 50%;"></div>
+                
+                <!-- Стрелки -->
+                <div style="position: absolute; left: 210px; top: 200px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 15px solid #f39c12;"></div>
+                <div style="position: absolute; left: 225px; top: 175px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 15px solid #f39c12;"></div>
+                
+                <!-- Подписи -->
+                <div style="position: absolute; left: 350px; top: 80px; color: #3498db; font-weight: bold;">AD<sub>0</sub></div>
+                <div style="position: absolute; left: 350px; top: 100px; color: #3498db; font-weight: bold;">AD<sub>1</sub></div>
+                <div style="position: absolute; left: 100px; top: 210px; color: #2ecc71; font-weight: bold;">SRAS<sub>0</sub></div>
+                <div style="position: absolute; left: 100px; top: 50px; color: #2ecc71; font-weight: bold;">SRAS<sub>1</sub></div>
+                <div style="position: absolute; left: 210px; top: 30px; color: #9b59b6; font-weight: bold;">LRAS</div>
+                <div style="position: absolute; left: 190px; top: 200px;">A</div>
+                <div style="position: absolute; left: 215px; top: 175px;">B</div>
+                <div style="position: absolute; left: 190px; top: 150px;">C</div>
+                <div style="position: absolute; left: 190px; top: 260px;">Y*</div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #3498db;"></div>
+                        <span>Кривая AD (совокупный спрос)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #2ecc71;"></div>
+                        <span>Кривая SRAS (краткосрочное предложение)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #9b59b6;"></div>
+                        <span>Кривая LRAS (долгосрочное предложение)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p><strong>Анализ графика:</strong></p>
+            <ol>
+                <li><strong>Начальное состояние (точка A):</strong> Экономика в долгосрочном равновесии (AD<sub>0</sub>, SRAS<sub>0</sub>, LRAS пересекаются).</li>
+                <li><strong>Монетарная экспансия:</strong> ЦБ увеличивает M → AD сдвигается вправо (AD<sub>0</sub> → AD<sub>1</sub>).</li>
+                <li><strong>Краткосрочный эффект (точка B):</strong> При неизменных ожиданиях и жестких ценах Y↑, P↑. Экономика выше потенциального уровня (перегрев).</li>
+                <li><strong>Долгосрочная корректировка:</strong> Работники требуют повышения зарплат (ожидания адаптируются) → SRAS сдвигается влево (SRAS<sub>0</sub> → SRAS<sub>1</sub>).</li>
+                <li><strong>Конечное состояние (точка C):</strong> Экономика возвращается к Y*, но при более высоком уровне P. Монетарная политика <strong>нейтральна в долгосрочном периоде</strong> — влияет только на цены, а не на выпуск.</li>
+            </ol>
+        </div>
+        
+        <div class="section" id="section6">
+            <h2>6. Ловушки, ограничения и нюансы</h2>
+            
+            <h3>А. Ловушка ликвидности (Liquidity Trap)</h3>
+            <div class="formula-box">
+                <p>Ситуация, когда номинальная процентная ставка близка к нулю, и дальнейшее увеличение денежной массы не снижает её, а значит, не стимулирует экономику.</p>
+                
+                <div class="formula">
+                    i ≈ 0 → ΔM → Δi ≈ 0 → ΔI ≈ 0
+                </div>
+                
+                <p><strong>Причины:</strong></p>
+                <ul>
+                    <li>Ожидания дефляции (π<sup>e</sup> < 0) → реальная ставка r = i - π<sup>e</sup> может быть высокой даже при i = 0</li>
+                    <li>Предпочтение ликвидности: агенты предпочитают держать наличные, а не тратить или инвестировать</li>
+                    <li>Банки не передают дополнительную ликвидность в экономику (кредитный канал заблокирован)</li>
+                </ul>
+                
+                <p><strong>Примеры:</strong> Япония (1990-е — 2000-е), мировой кризис 2008-2009, COVID-кризис 2020.</p>
+                
+                <p><strong>Выход из ловушки:</strong> Нетрадиционные меры (QE, forward guidance, отрицательные ставки) + активная фискальная политика.</p>
+            </div>
+            
+            <h3>Б. Невозможная троица (Манделл-Флеминг)</h3>
+            <div class="formula-box">
+                <p>Экономика не может одновременно иметь:</p>
+                <ol>
+                    <li>Свободное движение капитала</li>
+                    <li>Фиксированный валютный курс</li>
+                    <li>Независимую монетарную политику</li>
+                </ol>
+                
+                <div class="formula">
+                    Δi → Δкапитальные потоки → давление на курс
+                </div>
+                
+                <p><strong>Практическое значение:</strong></p>
+                <ul>
+                    <li>При фиксированном курсе ЦБ теряет контроль над ставками (должен поддерживать курс)</li>
+                    <li>При плавающем курсе ЦБ имеет независимость, но курс сильно волатилен</li>
+                    <li>При контроле капитала можно сохранить фиксированный курс и независимость, но это тормозит экономику</li>
+                </ul>
+            </div>
+            
+            <h3>В. Проблема временных лагов</h3>
+            <table class="param-table">
+                <tr>
+                    <th>Тип лага</th>
+                    <th>Длительность</th>
+                    <th>Содержание</th>
+                    <th>Проблема для ЦБ</th>
+                </tr>
+                <tr>
+                    <td>Лаг распознавания</td>
+                    <td>1-3 месяца</td>
+                    <td>Время на сбор и анализ данных</td>
+                    <td>Действия могут запаздывать относительно цикла</td>
+                </tr>
+                <tr>
+                    <td>Административный лаг</td>
+                    <td>1-3 месяца</td>
+                    <td>Время на принятие и объявление решения</td>
+                    <td>Особенно для ФРС (FOMC собирается 8 раз в год)</td>
+                </tr>
+                <tr>
+                    <td>Операционный лаг</td>
+                    <td>3-12 месяцев</td>
+                    <td>Время, за которое меры достигают финансового сектора</td>
+                    <td>Банки медленно меняют ставки по кредитам</td>
+                </tr>
+                <tr>
+                    <td>Функциональный лаг</td>
+                    <td>12-24 месяца</td>
+                    <td>Время влияния на реальную экономику</td>
+                    <td>Максимальная проблема: эффект может проявиться в противоположной фазе цикла</td>
+                </tr>
+            </table>
+            
+            <div class="important">
+                <p><strong>Следствие:</strong> Из-за длинных лагов ЦБ должен действовать <em>упреждающе (forward-looking)</em>, основываясь на прогнозах, а не на текущих данных.</p>
+            </div>
+            
+            <h3>Г. Проблема доверия и инфляционных ожиданий</h3>
+            <div class="formula-box">
+                <div class="formula">
+                    Эффективность политики ∝ Доверие к ЦБ
+                </div>
+                
+                <p><strong>Механизм:</strong> Если экономические агенты не верят, что ЦБ сможет обуздать инфляцию, они:</p>
+                <ol>
+                    <li>Закладывают высокую инфляцию в контракты (зарплаты, цены)</li>
+                    <li>Требуют премии за риск при кредитовании</li>
+                    <li>Ускоряют покупки (ожидая роста цен)</li>
+                </ol>
+                
+                <p>Это создает <strong>инфляционную спираль</strong>, которую трудно остановить.</p>
+                
+                <p><strong>Решение:</strong> </p>
+                <ul>
+                    <li>Независимость ЦБ от правительства</li>
+                    <li>Прозрачность и подотчетность (пресс-конференции, отчеты об инфляции)</li>
+                    <li>Долгосрочные обязательства (например, таргетирование инфляции)</li>
+                </ul>
+            </div>
+            
+            <h3>Д. Дилемма: борьба с инфляцией vs. поддержка роста</h3>
+            <div class="example-box">
+                <h4>Пример 2022-2024: Центробанки развитых стран</h4>
+                <p><strong>Проблема:</strong> Высокая инфляция (после COVID и из-за энергокризиса) требует повышения ставок, но это угрожает рецессией.</p>
+                
+                <p><strong>Действия:</strong></p>
+                <ul>
+                    <li><strong>ФРС:</strong> Подняла ставку с 0-0.25% до 5.25-5.5% (2022-2023)</li>
+                    <li><strong>ЕЦБ:</strong> Поднял ставки с -0.5% до 4.5%</li>
+                    <li><strong>Банк Англии:</strong> До 5.25%</li>
+                </ul>
+                
+                <p><strong>Результат:</strong> Инфляция начала снижаться, но рост замедлился, в некоторых странах — рецессия.</p>
+                
+                <p><strong>Дилемма 2024:</strong> Когда начинать снижать ставки, чтобы не разогнать инфляцию снова, но и не допустить глубокого спада?</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>7. Современные вызовы и будущее монетарной политики</h2>
+            
+            <h3>А. Низкие нейтральные процентные ставки (r*)</h3>
+            <p>В развитых странах r* упала с ~4% в 1980-х до ~1-2% сейчас. Причины:</p>
+            <ul>
+                <li>Демография (старение населения → больше сбережений)</li>
+                <li>Слабый рост производительности</li>
+                <li>Высокое неравенство (богатые больше сберегают)</li>
+            </ul>
+            
+            <p><strong>Следствие:</strong> Меньше пространства для снижения ставок в кризис → выше риск ловушки ликвидности.</p>
+            
+            <h3>Б. Политика количественного смягчения (QE) и ее последствия</h3>
+            <p>После 2008 г. балансы крупных ЦБ выросли в 5-7 раз. Проблемы:</p>
+            <ol>
+                <li>Раздувание цен на активы (акции, недвижимость) → рост неравенства</li>
+                <li>Затруднение выхода из политики (свертывание QE может обрушить рынки)</li>
+                <li>Смешение монетарной и фискальной политики (ЦБ фактически финансирует госдолг)</li>
+            </ol>
+            
+            <h3>В. Цифровые валюты ЦБ (CBDC)</h3>
+            <p>Будущее, которое меняет монетарную политику:</p>
+            <ul>
+                <li><strong>Прямые трансмиссионные каналы:</strong> ЦБ может напрямую кредитовать население и фирмы</li>
+                <li><strong>Отрицательные ставки для всех:</strong> Технически возможно "облагать налогом" электронные деньги</li>
+                <li><strong>Тотальный контроль:</strong> Прозрачность всех транзакций</li>
+                <li><strong>Риск банковского кризиса:</strong> При панике вклады мгновенно уйдут в CBDC</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>Доклад подготовлен для подготовки к олимпиадам по экономике</p>
+            <p>Ключевой вывод: Монетарная политика — мощный, но ограниченный инструмент. Она эффективна в нормальных условиях для сглаживания циклов, но бесполезна в ловушке ликвидности и имеет лишь временный эффект на выпуск (долгосрочная нейтральность денег).</p>
+            <p>© 2024 Макроэкономика: монетарная политика</p>
+        </div>
+    </div>
+
+    <script>
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+        
+        // Простая анимация для графиков при загрузке
+        window.addEventListener('load', function() {
+            const graphs = document.querySelectorAll('.graph-container');
+            graphs.forEach(graph => {
+                graph.style.opacity = '0';
+                graph.style.transition = 'opacity 1s';
+                
+                setTimeout(() => {
+                    graph.style.opacity = '1';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
